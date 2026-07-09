@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ THEME TOKENS ============ */
+/* black & white first */
+:root,
+[data-theme='dark'] {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-card: #111111;
+  --text-primary: #f7f7f7;
+  --text-secondary: #7a7a7a;
+  --accent: #ffffff;
+  --accent-hover: #d4d4d4;
+  --on-accent: #000000;
+  --sand: #c8b89a;        /* warm accent — a whisper */
+  --silver: #cdced4;      /* cool chrome accent */
+  --border: #1c1c1c;
+  --border-subtle: #2a2a2a;
+  --grad-card: linear-gradient(135deg, #0c0c0c 0%, #161616 100%);
+  --grad-card-alt: linear-gradient(135deg, #141414 0%, #1e1e1e 100%);
+}
+
+/* white & black second */
+[data-theme='light'] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f4f4;
+  --bg-card: #ffffff;
+  --text-primary: #0a0a0a;
+  --text-secondary: #6e6e6e;
+  --accent: #0a0a0a;
+  --accent-hover: #2c2c2c;
+  --on-accent: #ffffff;
+  --sand: #8b7355;
+  --silver: #8c8c95;
+  --border: #e4e4e4;
+  --border-subtle: #d4d4d4;
+  --grad-card: linear-gradient(135deg, #ededed 0%, #f6f6f6 100%);
+  --grad-card-alt: linear-gradient(135deg, #e4e4e4 0%, #efefef 100%);
+}
+
+/* ============ RESET ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: inherit;
+}
+
+input {
+  font-family: inherit;
+}
+
+/* SVG noise overlay (NoiseOverlay.jsx) — theme-aware so grain shows on black AND white.
+   Tune the look here: opacity = strength, blend = how it sits on the bg. */
+[data-theme='dark'] .noise-fx {
+  mix-blend-mode: screen; /* lightens → subtle grey/white grain on black */
+  opacity: 0.12;
+}
+[data-theme='light'] .noise-fx {
+  mix-blend-mode: multiply; /* darkens → subtle grey grain on white */
+  opacity: 0.06;
+}
+
+/* film grain overlay */
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ MARQUEE ============ */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 30s) linear infinite;
+}
+
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+
+/* chrome / liquid-silver plate behind product photos (the metal accent) */
+.chrome-plate {
+  background:
+    linear-gradient(145deg, #f3f3f6 0%, #cfcfd7 30%, #f0f0f3 52%, #c9c9d2 74%, #e6e6ea 100%);
+}
+.chrome-plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* product image placeholders */
+.ph {
+  background: var(--grad-card);
+}
+.ph-alt {
+  background: var(--grad-card-alt);
+}
+
+/* hide scrollbar for horizontal scrollers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
